@@ -475,7 +475,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
     "  'Microsoft.MicrosoftOfficeHub'," ^
     "  'Microsoft.Office.OneNote'," ^
     "  'Microsoft.SkypeApp'," ^
-    "  'SpotifyAB.SpotifyMusic'," ^
     "  'Disney.37853FC2267DE'," ^
     "  'BytedancePte.Ltd.TikTok'," ^
     "  '4DF9E0F8.Netflix'," ^
