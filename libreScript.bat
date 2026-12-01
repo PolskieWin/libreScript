@@ -601,12 +601,17 @@ reg add "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" /v "PowerT
 
 echo  %C_CYAN%[*] Configuring Ultimate Performance power plan...%C_RESET%
 set "UP_GUID="
-for /f "tokens=4" %%a in ('powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2^>nul') do (
-    set "UP_GUID=%%a"
+for /f "tokens=4" %%a in ('powercfg -list 2^>nul ^| findstr /i "Ultimate"') do (
+    if not defined UP_GUID set "UP_GUID=%%a"
+)
+if not defined UP_GUID (
+    for /f "tokens=4" %%a in ('powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2^>nul') do (
+        set "UP_GUID=%%a"
+    )
 )
 if defined UP_GUID (
     powercfg -setactive !UP_GUID! >nul 2>&1
-    echo  %C_GREEN%[+] Activated Ultimate Performance profile (!UP_GUID!).%C_RESET%
+    echo  %C_GREEN%[+] Activated Ultimate Performance profile [!UP_GUID!].%C_RESET%
 ) else (
     powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >nul 2>&1
     echo  %C_GREEN%[+] Activated High Performance profile.%C_RESET%
