@@ -34,10 +34,16 @@ Run from **Command Prompt (Admin)** or **Windows Terminal (Admin)**:
 curl.exe -sSL https://raw.githubusercontent.com/PolskieWin/libreScript/main/libreScript.bat -o "%TEMP%\libreScript.bat" && "%TEMP%\libreScript.bat"
 ```
 
-Or via **PowerShell (Admin)**:
+Or via **PowerShell (Admin)** using `irm | iex`:
 
 ```powershell
-irm https://raw.githubusercontent.com/PolskieWin/libreScript/main/libreScript.bat -OutFile "$env:TEMP\libreScript.bat"; & "$env:TEMP\libreScript.bat"
+irm https://raw.githubusercontent.com/PolskieWin/libreScript/main/libreScript.ps1 | iex
+```
+
+Or download and run `libreScript.bat` directly from **PowerShell (Admin)**:
+
+```powershell
+irm https://github.com/PolskieWin/libreScript/releases/latest/download/libreScript.bat -OutFile "$env:TEMP\libreScript.bat"; & "$env:TEMP\libreScript.bat"
 ```
 
 Or clone and run locally:
@@ -94,7 +100,7 @@ When launched without arguments, `libreScript` opens an interactive menu:
 | **System Restore Point** | Ensures System Protection is active and generates a `Before_libreScript_Optimization` checkpoint. | Validates restore point status and reports if protection is disabled. |
 | **Bloatware Removal** | Removes sponsored apps (Spotify, Disney, Netflix, TikTok) and non-essential consumer packages (Bing News/Weather/Finance, Solitaire, Tips, Feedback Hub). | Strictly preserves Microsoft Store, Windows Terminal, Notepad, Calculator, Camera, and Snipping Tool. |
 | **Telemetry & Privacy** | Disables Windows Recall screen analysis, Windows Copilot, diagnostic telemetry services (`DiagTrack`, `dmwappushservice`), scheduled diagnostic tasks, and Start Menu web queries. | Windows Update remains functional for critical patches; prevents forced restarts during active user sessions. |
-| **Performance & Latency** | Unparks CPU cores, activates genuine Ultimate Performance power scheme, elevates IRQ8 System Timer priority, disables dynamic tick jitter, enables HAGS, and disables GameDVR background recording. | Preserves hardware thermal management; does not alter hardware voltages. |
+| **Performance & Latency** | Unparks CPU cores, activates genuine Ultimate Performance power scheme, elevates IRQ8 System Timer priority, disables dynamic tick jitter, enables HAGS, keeps Windows memory compression enabled, and disables GameDVR background recording. | Preserves hardware thermal management and memory compression (critical on 16 GB RAM systems); does not alter hardware voltages. |
 | **Network & File System** | Eliminates NTFS 8.3 legacy name creation and disk access timestamps, removes network throttling index cap, enables RSS, and applies `TCPNoDelay` to disable Nagle packet buffering delays. | Retains standard TCP auto-tuning; avoids interfering with VPNs or network adapters. |
 | **Temporary Files & Cache** | Safely pauses caching services, cleans user/system `%TEMP%`, Prefetch, Windows Update download cache, DirectX/Vulkan shader caches, crash minidumps, and thumbnail databases, then cleanly restarts services. | Checks environment variables before deletion; avoids touching active drivers or personal files. |
 | **Interface Adjustments** | Restores the classic responsive context menu on Windows 11, sets a compact taskbar search box, disables taskbar widgets/news feeds, and eliminates Explorer startup delay. | Refreshes the Explorer shell cleanly without requiring a system reboot. |

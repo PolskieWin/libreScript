@@ -319,7 +319,7 @@ echo    - Re-enable diagnostic background services and tasks
 echo    - Reset TCP/IP stack to default automatic tuning
 echo    - Remove BCD timer tweaks and restore default clock settings
 echo    - Restore Balanced power scheme
-echo    - Re-enable memory compression and hibernation
+echo    - Re-enable hibernation and keep memory compression enabled
 echo.
 set /p "CONFIRM_REV=%C_YELLOW%  Are you sure you want to restore Windows defaults? [Y/N]: %C_RESET%"
 if /i not "!CONFIRM_REV!"=="Y" (
@@ -639,8 +639,8 @@ reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "AppCaptureE
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "HistoricalCaptureEnabled" /t REG_DWORD /d 0 /f >nul 2>&1
 reg add "HKCU\Software\Microsoft\GameBar" /v "AutoGameModeEnabled" /t REG_DWORD /d 1 /f >nul 2>&1
 
-echo  %C_CYAN%[*] Disabling memory compression latency overhead...%C_RESET%
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Disable-MMAgent -mc" >nul 2>&1
+echo  %C_CYAN%[*] Ensuring Windows memory compression is enabled...%C_RESET%
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Enable-MMAgent -mc" >nul 2>&1
 
 echo  %C_CYAN%[*] Disabling hibernation and hybrid fast startup file overhead...%C_RESET%
 powercfg -h off >nul 2>&1
@@ -872,7 +872,7 @@ reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /f >nul 2>&1
 reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "AppCaptureEnabled" /f >nul 2>&1
 reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "HistoricalCaptureEnabled" /f >nul 2>&1
 
-echo  %C_CYAN%[*] Re-enabling memory compression and hibernation...%C_RESET%
+echo  %C_CYAN%[*] Re-enabling hibernation and ensuring memory compression is active...%C_RESET%
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Enable-MMAgent -mc" >nul 2>&1
 powercfg -h on >nul 2>&1
 
